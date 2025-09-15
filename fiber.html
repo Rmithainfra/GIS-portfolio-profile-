@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSpatial Services</title>
+    <!-- Tailwind CSS CDN for quick styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Apply Inter font to the entire body */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            /* Smooth scrolling for anchor links */
+            overflow-x: hidden;
+            /* Prevent horizontal scrolling due to animations */
+        }
+
+        /* Custom keyframe animations for entrance effects */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes headerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Classes to apply animations */
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            /* Start invisible */
+        }
+
+        .animate-headerFadeIn {
+            animation: headerFadeIn 1s ease-out forwards;
+            opacity: 0;
+            /* Start invisible */
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-500 {
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-neutral-50 text-gray-800 antialiased">
+
+    <header class="bg-white shadow-md py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
+            <nav class="flex flex-wrap justify-center space-x-4 sm:space-x-6">
+                <h1 class="text-2xl font-bold text-green-800 mb-4 sm:mb-0">Telecom Fiber Service</h1>
+                <a href="index.html"
+                    class="bg-green-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-green-800 transition-colors">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12 max-w-7xl">
+
+        <!-- About Service -->
+        <section id="about" class="mb-12 p-6 rounded-lg shadow-inner animate-fade-in animate-delay-1">
+            <h2 class="text-3xl font-bold text-green-800 mb-5 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                About Service</h2>
+            <p class="text-gray-700 leading-relaxed text-lg">
+                We understand that you need us to design your fibre network in a way that suits your business. Our
+                engineers are experts in Designing and planning a successful FTTx design. Our engineers collaborate with
+                clients to outline the project scope and design requirements, resulting in a comprehensive integrated
+                solution that reduces risk and delivers exceptional results. With extensive experience in design and
+                detail engineering for&nbsp;OSP&nbsp;and FTTx networks, Rmitha design team is recognized as industry
+                experts in providing engineering services.
+
+            </p>
+        </section>
+        <section id="remote-sensing-service"
+            class="bg-white p-6 md:p-10 mb-12 rounded-2xl shadow-2xl border-t-8 border-gray-600 transform translate-x-0 opacity-0 transition-transform transition-opacity duration-1000 ease-out-quad section-reveal">
+            <h2
+                class="text-4xl md:text-5xl font-extrabold text-green-800 mb-8 border-b-4 pb-4 border-gray-300 text-center">
+                Telecom Fiber Service
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">"Telecom fiber service"
+                refers to the provision of telecommunications services using fiber optic cables. This type of service is
+                a significant upgrade from traditional copper-based networks and has become the industry standard for
+                high-speed, reliable data transmission.
+            </p>
+            <!-- Service Items Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Fiber Network Design FTTX -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300 focus:scale-105"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-500"></span> Fiber Network Design FTTX
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Fiber network design for FTTX (Fiber to the X) involves planning and engineering the layout of
+                        fiber optic cables to deliver high-speed connectivity to homes, businesses, and other end
+                        points. Our team specializes in route selection, network topology (point-to-point, GPON, EPON),
+                        capacity planning, and integration with existing infrastructure. We use GIS tools for mapping,
+                        cost estimation, and optimizing fiber paths to ensure efficient deployment, scalability, and
+                        minimal disruption.
+                    </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-green-500"></span>Preparing Fiber construction drawings (OSP)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Fiber construction drawings for Outside Plant (OSP) are
+                        blueprints that show the physical layout and technical specifications for installing fiber optic
+                        cables and related infrastructure outside of a building. </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-gray-600"></span> Fiber utility data Capturing through GIS platform
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Using a GIS (Geographic Information System) platform for
+                        fiber utility data capture and management means creating a digital map of a fiber optic network.
+                        Instead of relying on paper maps or static files, GIS integrates spatial data with network
+                        information, providing a comprehensive, interactive, and accurate representation of the entire
+                        infrastructure.
+                    </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-red-500"></span> Desktop survey and Fiber design-Aerial & UG
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        Desktop survey is the initial, non-physical phase of a fiber optic network design. It
+                        involves gathering and analyzing existing data from a desk to create a preliminary plan. This
+                        includes using geographic information system (GIS) maps, satellite imagery, public utility
+                        records, and building plans to determine the best routes for cables, identify potential
+                        obstacles, and estimate costs. It's a crucial step for efficient and cost-effective planning,
+                        helping to avoid unforeseen issues before any on-site work begins.
+                    </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-yellow-500"></span> Fiber Utility data capturing
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Fiber utility data capturing is the process of collecting
+                        and digitizing information about a fiber optic network. This data is essential for managing,
+                        maintaining, and planning network infrastructure. The process includes collecting a variety of
+                        details about the network's physical assets and their performance.
+                    </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-brown-500"></span> Preparing Splice plan
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">While not solely reliant on optical imagery, stereo pairs
+                        from aerial or satellite imagery can be used to generate DEMs, which are then used in ArcGIS to
+                        derive elevation contours, slope maps, aspect maps, and perform watershed analysis. SAR
+                        (Synthetic Aperture Radar) imagery is also highly effective for this.</p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-400"></span> Preparing Splice plan
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">A splice plan in telecom fiber is a detailed diagram and
+                        set of instructions for connecting two or more fiber optic cables. The main goal of a splice
+                        plan is to ensure an organized, efficient, and low-loss connection of optical fibers. This plan
+                        is crucial for both new installations and for repairing existing fiber networks.
+                    </p>
+                </div>
+
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Preparing SLD
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">In telecom fiber SLD typically stands for
+                        Single-Line Diagram (sometimes called a one-line diagram), not Superluminescent Diode. A
+                        Single-Line Diagram for a fiber network is a high-level, simplified blueprint that represents
+                        the entire network's layout and components. It's a critical document used for planning,
+                        installation, maintenance, and troubleshooting.</p>
+                </div>
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Landbase creation with GIS data sets
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Landbase creation is the process of building a foundational
+                        map of a specific area using Geographic Information System (GIS) data sets. In the context of
+                        telecom fiber networks, this landbase serves as the essential backdrop for planning, designing,
+                        and managing the fiber infrastructure.
+                    </p>
+                </div>
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Lidar data conversion and Attributes Incorporation
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Lidar data conversion and attribute incorporation are
+                        essential processes for using Lidar data in telecom fiber network planning. Lidar (Light
+                        Detection and Ranging) is a remote sensing technology that uses laser pulses to measure
+                        distances, creating detailed 3D point clouds of the environment.
+                    </p>
+                </div>
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Permit drawing preparation
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Permit drawing preparation in telecom fiber involves
+                        creating detailed technical drawings and documentation required to obtain legal permits and
+                        rights-of-way (ROW) from local authorities before starting a fiber optic network construction
+                        project. This process is a crucial part of the overall network design and planning phase.
+
+                    </p>
+                </div>
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Preparing Construction drawings
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Preparing construction drawings for telecom fiber networks
+                        is a crucial step in the network deployment process. These detailed technical drawings act as a
+                        blueprint for construction crews, ensuring the fiber optic network is built accurately and
+                        efficiently. They are a physical representation of the entire network design, from the
+                        high-level layout to the smallest component details.
+                    </p>
+                </div>
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500"></span> Preparation of Splice plan
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">A splice plan is a detailed technical document used in
+                        telecommunications to guide the joining of individual optical fibers within a fiber optic
+                        network. Its main purpose is to ensure that fiber connections are made correctly and
+                        efficiently, minimizing signal loss and ensuring network reliability. A well-prepared splice
+                        plan is crucial for a successful fiber installation or repair.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.section-reveal');
+
+            const observerOptions = {
+                root: null, /* viewport */
+                rootMargin: '0px',
+                threshold: 0.1 /* 10% of section visible */
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                        // Apply a staggered delay to children if desired (e.g., service cards)
+                        const cards = entry.target.querySelectorAll('.group');
+                        cards.forEach((card, index) => {
+                            card.style.animationDelay = `${index * 0.1}s`; // Staggered delay for each card
+                            card.classList.add('animate-fadeIn');
+                        });
+                        observer.unobserve(entry.target); // Stop observing once animated
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

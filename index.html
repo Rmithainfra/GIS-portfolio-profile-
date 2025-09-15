@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+</html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rmitha GIS Portfolio</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    /* Custom styles to override or extend Tailwind, if necessary */
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #ffffff;
+        /* Light blue-gray background */
+        color: #334155;
+        /* Darker text for readability */
+        scroll-behavior: smooth;
+        /* Smooth scrolling for anchor links */
+    }
+
+    /* Custom scrollbar for better aesthetics */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #e2e8f0;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #94a3b8;
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #64748b;
+    }
+
+    /* Modal specific styles */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .modal-content {
+        background-color: white;
+        padding: 2.5rem;
+        border-radius: 1rem;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        position: relative;
+        transform: translateY(-20px);
+        transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal-content {
+        transform: translateY(0);
+    }
+
+    .close-button {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.8rem;
+        cursor: pointer;
+        color: #64748b;
+        transition: color 0.2s ease;
+    }
+
+    .close-button:hover {
+        color: #334155;
+    }
+
+    /* Editable content styling */
+    [contenteditable="true"]:focus {
+        outline: 2px solid #60a5fa;
+        border-radius: 0.5rem;
+        padding: 0.25rem;
+    }
+</style>
+</head>
+
+<body class="antialiased">
+    <header class="bg-white shadow-md py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
+            <a href="#home"
+                class="flex items-center space-x-3 text-2xl font-bold text-blue-600 rounded-md p-2 hover:bg-green-80 transition-colors">
+                <img src="logo.png" alt="GIS Solutions Pro Logo" class="h-12 w-70 square-full object-cover">
+            </a>
+            <nav class="flex flex-wrap justify-center space-x-4 sm:space-x-6">
+                <a href="#home"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">About</a>
+                <a href="#services"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Service</a>
+                <a href="#portfolio"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Skills</a>
+                <a href="#contact"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Contact</a>
+                <a href="https://www.linkedin.com/in/senthilkumaran-rajasekaran-30b12a65/" target="_blank"
+                    aria-label="LinkedIn Profile"
+                    class="text-black hover:text-gray-600 transition-colors duration-300 transform hover:scale-110 ml-4">
+                    <i class="fab fa-linkedin fa-2x"></i>
+                </a>
+                <a href="http://www.rmitha.com/" target="_blank" aria-label="Your Website"
+                    class="text-black hover:text-gray-600 transition-colors duration-300 transform hover:scale-110">
+                    <i class="fas fa-globe fa-2x"></i>
+                </a>
+            </nav>
+        </div>
+    </header>
+    <section id="home"
+        class="relative bg-gradient-to-r from-white-600 to-green-700 text-black py-5 md:py-5 lg:py-5 overflow-hidden rounded-b-lg ">
+        <div class="container mx-auto px-4 text-center relative z-5">
+            <h1
+                class="text-4xl md:text-3xl lg:text-4xl font-extrabold leading-tight mb-6 animate-fade-in-up text-green-700">
+                About Us
+            </h1>
+            <p class="text-lg md:text-lg lg:text-xl text-gray-800 mb-8 animate-fade-in-up">
+                Welcome to Rmitha, your trusted partner in GIS solutions and electrical engineering services.
+                Established in 2016, Rmitha has swiftly become a leader in turnkey electrical EPC solutions,
+                bringing nine years of specialized expertise to EHV/HV/LT transmission and distribution substations
+                and lines up to 400 KV, SCADA DMS, and SMART CITY projects; our capabilities extend across Telecom,
+                Electrical, Oil & Gas, Renewable Energy, GIS, and BIM sectors, allowing us to expertly handle both new
+                power distribution systems and renovations, navigating complex indoor and outdoor substation
+                construction for heavy industries such as Oil & Gas, Railways, and Renewable Energy; recently expanding
+                our offerings to include high-quality Design and Drafting services for international clients in Telecom
+                (Wireless &
+                Fiber), GIS, and BIM, our skilled team and exceptional project management ensure on-time delivery and
+                superior service, fostering trust with leading multinational corporations, making Rmitha the ideal
+                partner to elevate your projects.
+            </p>
+        </div>
+    </section>
+
+    <section id="services" class="py-1 bg-white rounded-xl mx-auto my-8 px-1">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-700">Our Core GIS Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="Environmental Impact Assessment"
+                    data-description="<li>Land Use/Land Cover (LULC) Map</li><li>Topography/Elevation Map</li><li>Hydrology/Drainage Map</li><li>Socio-Economic/Demographic Map</li><li>Vegetation/Biodiversity Map</li><li>Climatic Data Maps</li><li>Risk/Vulnerability Maps</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">Environmental Impact Assessment
+                        (EIA) & Monitoring</h3>
+                    <p class="text-gray-600 text-center">
+                        This service uses GIS to assess the potential environmental effects of proposed projects,
+                        monitor environmental conditions.
+                    </p>
+                </div>
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="Telecom Network Planning & Design"
+                    data-description="<li>Fiber Network Design Services</li><li>Fiber Construction Drawings (OSP)</li><li>Utility Data Capturing (GIS)</li><li>Desktop Survey and Fiber Design (Aerial and UG)</li><li>Permit Drawing Preparation</li><li>Survey to design conversion using GIS platforms</li><li>Single Line Drawing (SLD) for Fiber Design</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">Telecom Network Planning & Design
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        Telecom network planning and design is the process of creating a blueprint for a new or upgraded
+                        telecommunications network.
+                    </p>
+                </div>
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="Data Collection and Acquisition"
+                    data-description="<li>Satellite imagery and aerial photography acquisition</li><li>Drone mapping and UAV data collection</li><li>LiDAR data collection (Light Detection and Ranging)</li><li>Field data collection using GPS/GNSS devices</li><li>Surveying and topography</li><li>Geospatial data integration from various sources</li><li>Model Builder</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">Data Collection and Acquisition
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        Designing robust and scalable spatial databases, ensuring data integrity and efficient
+                        management.
+                    </p>
+                </div>
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="Remote Sensing & Image Processing"
+                    data-description="<li>Land Use/Land Cover (LULC) Mapping</li><li>NDVI Mapping & Calculation (Forest Cover, Crop Health)</li><li>Disaster Assessment and Damage Mapping</li><li>Change Detection Mapping & Analysis</li><li>Topographic Mapping (DEM)</li><li>Water Body Delineation and Monitoring</li><li>Spatial Entity Feature Extraction (Roads, Buildings)</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">Remote Sensing & Image Processing
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        Analyzing satellite and aerial imagery for land cover classification, change detection, and
+                        environmental monitoring.
+                    </p>
+                </div>
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="LiDAR Data Processing & Analysis"
+                    data-description="<li>High-Resolution Terrain Modeling (DEM/DTM Generation)</li><li>Digital Surface Model (DSM) Creation</li><li>Building Footprint and 3D Building Extraction</li><li>Vegetation Analysis and Forestry Management</li><li>Contour Generation (TIN)</li><li>Change Detection and Monitoring</li><li>Utility Mapping</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">LiDAR Data Processing & Analysis
+                    </h3>
+                    <p class="text-gray-600 text-center">
+                        This specialized service deals with processing and interpreting data collected by LiDAR sensors,
+                        which generate highly accurate 3D point clouds.
+                    </p>
+                </div>
+                <div class="service-item bg-gray-50 p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-300 cursor-pointer transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" data-title="Road Network Analysis & optimazation"
+                    data-description="<li>Route Finding (Shortest/Quickest Path)</li><li>Closest Facility Analysis</li><li>Service Area Analysis (Drive-Time Polygons)</li><li>Origin-Destination (OD) Cost Matrix</li><li>Vehicle Routing Problem (VRP) Map</li><li>Location-Allocation Analysis</li><li>Time-Dependent Analysis (Traffic)</li>">
+                    <div class="text-green-700 text-5xl mb-4 text-center">
+                        <i class="fas fa-road"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-3 text-center text-gray-800">Road Network Analysis &
+                        optimazation</h3>
+                    <p class="text-gray-600 text-center">
+                        Automating geospatial workflows and processes to improve efficiency and reduce manual effort.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="py-1 bg-white-100 rounded-xl mx-auto my-8 px-1">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-700">Our Skills & Service</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="group p-4 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" style="max-width:320px; min-width:220px;">
+                    <img src="skill.png" alt="Utility Network Mapping" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">GIS Professional Skills</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            GIS professionals can effectively leverage geographic information to solve real-world
+                            problems and contribute valuable insights across a multitude of sectors.
+                        </p>
+                        <a href="skills.html"
+                            class="nav-link group text-white font-semibold transition duration-300 ease-in-out px-20 py-2 rounded-lg bg-green-600 hover:bg-green-800 hover:text-white transform hover:scale-105 shadow-md group-hover:shadow-lg">Skills</a>
+                    </div>
+                </div>
+                <div class="group p-4 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" style="max-width:320px; min-width:220px;">
+                    <img src="serve.jfif" alt="Utility Network Mapping" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">GIS Professional Services</h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            GIS professional services provide organizations with the specialized knowledge and tools to
+                            harness the power of location intelligence, leading to smarter operations and better
+                            outcomes across a multitude of sectors.
+                        </p>
+                        <a href="service.html"
+                            class="nav-link group text-white font-semibold transition duration-300 ease-in-out px-20 py-2 rounded-lg bg-green-600 hover:bg-green-800 hover:text-white transform hover:scale-105 shadow-md group-hover:shadow-lg">Service</a>
+                    </div>
+                </div>
+                <div class="group p-4 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" style="max-width:320px; min-width:220px;">
+                    <img src="fiber.jpg" alt="Utility Network Mapping" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Telecom Fiber
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            Fiber optic cables in the telecommunications industry
+                            for transmitting data. It's the backbone of modern communication networks, enabling
+                            high-speed and high-capacity services like broadband internet, telephone, and cable
+                            television.
+                        </p>
+                        <a href="fiber.html"
+                            class="nav-link group text-white font-semibold transition duration-300 ease-in-out px-20 py-2 rounded-lg bg-green-600 hover:bg-green-800 hover:text-white transform hover:scale-105 shadow-md group-hover:shadow-lg">Fiber</a>
+                    </div>
+                </div>
+                <div class="group p-4 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0" style="max-width:320px; min-width:220px;">
+                    <img src="Case.jpg" alt="Utility Network Mapping" class="w-full h-32 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-semibold mb-2 text-gray-800">Project Case Studies</h3>
+                        </h3>
+                        <p class="text-gray-600 text-sm mb-4">
+                            These case studies highlight the versatility and critical role of GIS services and its
+                            demonstrating how location intelligence is used to address complex challenges and drive
+                            efficiency across various sectors.
+                        </p>
+                        <a href="casestudy.html"
+                            class="nav-link group text-white font-semibold transition duration-300 ease-in-out px-20 py-2 rounded-lg bg-green-600 hover:bg-green-800 hover:text-white transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Case
+                            Study</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="testimonials" class="py-1 bg-white-100 rounded-xl mx-auto my-8 px-1">
+        <div class="container mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12 text-green-700">Client Testimonial</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center">
+                    <img src="tneb.jpg" alt="Client Logo" class="w-16 h-16 mb-4 rounded-full object-cover">
+                    <p class="text-gray-600 mb-4 text-center">“Rmitha expertise and dedication were evident from day
+                        one. Their innovative solutions and seamless project management ensured our telecom
+                        infrastructure upgrade was completed ahead of schedule and within budget”</p>
+                    <p class="font-semibold text-gray-800 text-center">"TNEB"</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center">
+                    <img src="l&t.png" alt="Client Logo" class="w-16 h-16 mb-4 rounded-full object-cover">
+                    <p class="text-gray-600 mb-4 text-center">“Partnering with Rmitha was a game-changer for our
+                        renewable energy projects. Their commitment to excellence and ability to overcome complex
+                        challenges made them an invaluable asset to our team.”</p>
+                    <p class="font-semibold text-gray-800 text-center">"L&T"</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col items-center">
+                    <img src="mbnl.png" alt="Client Logo" class="w-35 h-16 mb-4 rounded-full object-cover">
+                    <p class="text-gray-600 mb-4 text-center">“Rmitha skilled professionals and advanced technology
+                        transformed our oil and gas infrastructure. Their attention to detail and reliability exceeded
+                        our expectations, making them our go-to partner for future projects.”</p>
+                    <p class="font-semibold text-gray-800 text-center">"MBNL"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-1 px-1">
+        <div class="container mx-auto bg-white-900 rounded-lg p-8">
+            <h2 class="text-3xl font-bold text-green-700 mb-8 text-center">Why Choose Rmitha</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-green-700 mb-4">Our Mission</h3>
+                    <p class="text-gray-900 leading-relaxed">Our mission is to empower organizations with the tools
+                        and
+                        insights they need to make informed decisions through the power of geospatial technology.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold text-green-700 mb-4">Our Vision</h3>
+                    <p class="text-gray-900 leading-relaxed">To be a leading provider of innovative and impactful
+                        GIS
+                        solutions, driving positive change across industries and communities.</p>
+                </div>
+            </div>
+            <div class="mb-12">
+                <h3 class="text-2xl font-semibold text-green-700 mb-4">Why Choose Us</h3>
+                <div class="flex flex-col md:flex-row md:space-x-8 space-y-8 md:space-y-0">
+                    <div class="bg-gray-50 rounded-lg p-6 shadow-md flex-1">
+                        <h4 class="font-bold text-lg text-green-700 mb-2">Comprehensive Expertise</h4>
+                        <ul class="list-disc list-inside ml-6 text-gray-900 space-y-1">
+                            <li>Over 6 years of industry experience</li>
+                            <li>Specialized solutions across Telecom, Electrical, Oil & Gas, Renewable Energy, GIS, and
+                                BIM</li>
+                            <li>Ensures top-notch quality and innovation in every project</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-6 shadow-md flex-1">
+                        <h4 class="font-bold text-lg text-green-700 mb-2">Proven Track Record</h4>
+                        <ul class="list-disc list-inside ml-6 text-gray-900 space-y-1">
+                            <li>Trusted by top multinational corporations</li>
+                            <li>Portfolio showcases successful projects delivered on time and within budget</li>
+                            <li>Demonstrates our commitment to excellence and reliability</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-6 shadow-md flex-1">
+                        <h4 class="font-bold text-lg text-green-700 mb-2">Skilled Resources</h4>
+                        <ul class="list-disc list-inside ml-6 text-gray-900 space-y-1">
+                            <li>Highly skilled professionals with diverse expertise</li>
+                            <li>Exceptional project management capabilities</li>
+                            <li>Ability to tackle complex challenges</li>
+                            <li>Ensure seamless execution from start to finish</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-50 rounded-lg p-6 shadow-md flex-1">
+                        <h4 class="font-bold text-lg text-green-700 mb-2">Innovative Solutions</h4>
+                        <ul class="list-disc list-inside ml-6 text-gray-900 space-y-1">
+                            <li>Leverage cutting-edge technology and industry advancements</li>
+                            <li>Provide forward-thinking solutions tailored to client needs</li>
+                            <li>Drive success and sustainable growth for your projects</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-500 text-white py-1 mt-12 rounded-t-xl shadow-inner">
+        <section id="contact" class="py-1 px-6 bg-white-950">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div>
+                    <h2 class="text-3xl font-bold text-green mb-8 text-center text-green-500">Contact Us</h2>
+                    <h3 class="text-xl font-semibold text-black-300 mb-4">Company Address</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-2">
+                            <i class="fas fa-map-marker-alt text-gray-1400 mt-1"></i>
+                            <span class="text-white-800">Chateau D'AMPA Building<br>5th Floor, Nelson Manickam
+                                Road<br>Aminjikarai, Chennai-600 029<br> Tamilnadu, India.</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-phone text-gray-1400"></i>
+                            <span class="text-white-800">+044-48563101</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-envelope text-gray-1400"></i>
+                            <span class="text-white-800">
+                                <a href="mailto:Senthilkumaran.r@rmitha.com" class="text-white-800 hover:underline">
+                                    Senthilkumaran.r@rmitha.com
+                                </a>
+                            </span>
+                        </li>
+                    </ul>
+                </div>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5070.591644642656!2d80.22070987611603!3d13.071181987253313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52678b848956ad%3A0xf0a21028bbe20bde!2sRmitha%20Power%20%26%20Infra%20(OPC)%20Pvt%20Ltd!5e1!3m2!1sen!2sin!4v1746775293730!5m2!1sen!2sin"
+                    width="300" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            </div>
+        </section>
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-green-500 text-xl font-semibold">
+                Rmitha Power &amp; Infra Pvt Ltd.
+            </p>
+            <p class="text-green-500 text-s font-normal">
+                (an ISO 9001:2015 certified company)
+            </p>
+        </div>
+    </footer>
+
+    <div id="serviceModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="close-button" id="closeModal">&times;</button>
+            <h3 id="modalTitle" class="text-3xl font-bold mb-6 text-green-700 text-center"></h3>
+            <div id="modalDescription" class="text-gray-700 text-lg leading-relaxed" contenteditable="false">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const serviceItems = document.querySelectorAll('.service-item');
+            const serviceModal = document.getElementById('serviceModal');
+            const closeModalBtn = document.getElementById('closeModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+
+            // Function to open the modal
+            const openModal = (title, description) => {
+                modalTitle.textContent = title;
+                modalDescription.innerHTML = description; // Use innerHTML to render bullet points
+                serviceModal.classList.remove('hidden');
+                setTimeout(() => serviceModal.classList.add('show'), 10); // Add show class for transition
+            };
+
+            // Function to close the modal
+            const closeModal = () => {
+                serviceModal.classList.remove('show');
+                setTimeout(() => serviceModal.classList.add('hidden'), 300); // Hide after transition
+            };
+
+            // Add click listeners to each service item
+            serviceItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const title = item.dataset.title;
+                    const description = item.dataset.description;
+                    openModal(title, description);
+                });
+            });
+
+            // Add click listener to close button
+            closeModalBtn.addEventListener('click', closeModal);
+
+            // Close modal when clicking outside of it
+            serviceModal.addEventListener('click', (e) => {
+                if (e.target === serviceModal) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

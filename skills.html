@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIS Professional Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom font for a clean look */
+        body {
+            font-family: 'Inter', sans-serif;
+            /* More vibrant and complex radial gradient background */
+            background: #fff;
+            background-size: 400% 400%;
+            /* Ensure the gradient covers well */
+            animation: gradient-animation 15s ease infinite;
+            /* Animated gradient */
+            color: #374151;
+            /* Dark gray text */
+        }
+
+        /* Gradient animation for body background */
+        @keyframes gradient-animation {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.2);
+            /* Semi-transparent track */
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cccccc;
+            /* Purple thumb */
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cccccc;
+            /* Darker purple on hover */
+        }
+
+        /* Custom fade-in animation for sections */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+            /* Hidden by default */
+        }
+
+        /* Delay for sequential animation */
+        .animate-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .animate-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .animate-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        .animate-delay-4 {
+            animation-delay: 0.8s;
+        }
+
+        .animate-delay-5 {
+            animation-delay: 1.0s;
+        }
+
+        .animate-delay-6 {
+            animation-delay: 1.2s;
+        }
+    </style>
+</head>
+
+<header class="bg-white shadow-md py-4 sticky top-0 z-50">
+    <div class="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
+        <nav class="flex flex-wrap justify-center space-x-4 sm:space-x-6">
+            <h1 class="text-2xl font-bold text-green-800 mb-4 sm:mb-0">GIS Professional Skills</h1>
+            <a href="#gis-software-tools"
+                class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">GIS
+                Software & Tools</a>
+            <a href="#technical-knowledge"
+                class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Technical
+                Knowledge</a>
+            <a href="#open-source-data"
+                class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Open
+                Source Satellite Image</a>
+            <a href="#theoretical"
+                class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Theoretical
+                Knowledge</a>
+            <div class="flex-1"></div>
+            <a href="index.html"
+                class="bg-green-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-green-800 transition-colors">Home</a>
+        </nav>
+    </div>
+</header>
+
+<body class="antialiased leading-normal tracking-wide">
+    <div class="min-h-screen flex flex-col items-center py-8 px-4 sm:px-6 lg:px-8">
+        <!-- Header Section -->
+        <header
+            class="w-full max-w-4xl bg-white rounded-xl p-6 mb-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left transform hover:scale-103 transition-all duration-300 animate-fade-in">
+            <div class="flex-shrink-0 mb-4 sm:mb-0 relative">
+            </div>
+        </header>
+
+        <main class="w-full max-w-4xl bg-white rounded-xl shadow-2xl p-8">
+            <section id="about" class="mb-12 p-6 rounded-lg shadow-inner animate-fade-in animate-delay-1">
+                <h2
+                    class="text-3xl font-bold text-green-800 mb-5 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                    About Skills</h2>
+                <p class="text-gray-700 leading-relaxed text-lg">
+                    GIS (Geographic Information Systems) services professionals require a diverse blend of technical,
+                    analytical, and soft skills to excel in this rapidly evolving field. Their work involves collecting,
+                    storing, analyzing, and visualizing spatial data to help organizations make informed decisions
+                    across various industries, from environmental conservation and urban planning to business
+                    intelligence and disaster response.
+                </p>
+            </section>
+
+            <!-- Software & Tools Section -->
+            <section id="gis-software-tools" class="mb-12 animate-fade-in animate-delay-2">
+                <h2
+                    class="text-3xl font-bold text-green-800 mb-6 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                    GIS Software & Tools</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Core GIS Software Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-blue-500">✨</span>Core GIS Software</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Esri ArcGIS Suite:</strong>
+                                <ul class="list-circle list-inside ml-6 text-gray-600">
+                                    <li><span class="font-bold text-gray-600">ArcGIS Pro:</span> Modern desktop
+                                        application</li>
+                                    <li><span class="font-bold text-gray-600">ArcGIS Desktop:</span> (ArcMap/ArcCatalog)
+                                        Widely used</li>
+                                    <li><span class="font-bold text-gray-600">ArcGIS Online:</span> Cloud-based mapping
+                                        & collaboration</li>
+                                </ul>
+                            </li>
+                            <li><strong>Open-Source GIS:</strong>
+                                <ul class="list-circle list-inside ml-6 text-gray-600">
+                                    <li><span class="font-bold text-gray-600">QGIS:</span> Powerful, free, and
+                                        open-source</li>
+                                    <li><span class="font-bold text-gray-600">GRASS GIS:</span> Geospatial modeling &
+                                        analysis</li>
+                                    <li><span class="font-bold text-gray-600">SAGA GIS:</span> Geoscientific analysis
+                                    </li>
+                                </ul>
+                            </li>
+                            <li><span class="font-bold text-gray-600">Other Mapping & Visualization:</span> Google Earth
+                                Pro, Felt, CARTO, Tableau</li>
+                        </ul>
+                    </div>
+
+                    <!-- Data Management & Other Tools Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-green-500">📊</span>Data Management & Specialized Tools</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="font-bold text-gray-600">Remote Sensing & Image Processing:</span> ENVI,
+                                ERDAS Imagine,<br> Google Earth Engine<br> Drone Mapping Software<br>Global Mapper</li>
+                            <li><span class="font-bold text-gray-600">CAD Software (for integration):</span> AutoCAD,
+                                Revit (BIM)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technical Knowledge Section -->
+            <section id="technical-knowledge" class="mb-12 animate-fade-in animate-delay-3">
+                <h2
+                    class="text-3xl font-bold text-green-800 mb-6 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                    Technical Knowledge</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Programming Languages Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-red-500">💻</span>Programming Languages</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="font-bold text-gray-600">Python:</span> Geoprocessing automation
+                                ArcPydata analysis.</li>
+                            <li><span class="font-bold text-gray-600">JavaScript:</span> Web GIS development Leaflet.
+                            </li>
+                            <li><span class="font-bold text-gray-600">HTML, CSS:</span> Fundamental for web development
+                                and UI design.</li>
+                            <li><span class="font-bold text-gray-600">R:</span> Statistical analysis and data
+                                visualization.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Web GIS & Data Formats Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-yellow-500">🌐</span>Web GIS & Data Management</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><strong>Data Formats:</strong>
+                                <ul class="list-circle list-inside ml-6 text-gray-600">
+                                    <li><span class="font-bold text-gray-600">Vector:</span> Shapefiles, Geodatabases,
+                                        GeoJSON, KML/KMZ</li>
+                                    <li><span class="font-bold text-gray-600">Raster:</span> GeoTIFF, DEMs, satellite
+                                        imagery</li>
+                                    <li><span class="font-bold text-gray-600">Point Clouds:</span> LiDAR data</li>
+                                </ul>
+                            </li>
+                            <li><span class="font-bold text-gray-600">Web Hosting:</span> GitHub</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="open-source-data" class="bg-white p-8 mb-12 font-inter">
+                <h2 class="text-4xl font-bold text-green-800 mb-6 border-b-4 border-gray-400 pb-2">Open Source Satellite
+                    Image Platforms</h2>
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">USGS EarthExplorer</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>Official portal for U.S. government datasets.</li>
+                            <li>Accesses Landsat, MODIS, ASTER, and more.</li>
+                            <li>Excellent for comprehensive historical data.</li>
+                            <li>Features advanced search and filtering.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Copernicus Open Access Hub</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>Provides free access to ESA's Copernicus Sentinel missions.</li>
+                            <li>Includes Sentinel-1, Sentinel-2, Sentinel-3, Sentinel-5P data.</li>
+                            <li>Known for recent, high-quality optical and radar data.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Sentinel Hub (EO Browser)</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>User-friendly platform for browsing and downloading.</li>
+                            <li>Offers Sentinel, Landsat, and other open data.</li>
+                            <li>Features on-the-fly processing for indices and band combinations.</li>
+                            <li>Integrates well with GIS software.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">NASA Earthdata & Worldview</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>NASA's comprehensive platform for Earth science data.</li>
+                            <li>Worldview for interactive, near-real-time satellite imagery.</li>
+                            <li>Vast historical archives available.</li>
+                            <li>Provides APIs for programmatic access.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Google Earth Engine (GEE)</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>Cloud-based platform for planetary-scale geospatial analysis.</li>
+                            <li>Accesses a massive catalog of open satellite imagery.</li>
+                            <li>Requires programming knowledge (JavaScript or Python) for full utilization.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 ">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Bhuvan (ISRO)</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-1">
+                            <li>Indian Space Research Organisation's geo-platform.</li>
+                            <li>Provides Indian satellite imagery and derived products.</li>
+                            <li>Excellent resource for data specific to India.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Theoretical Knowledge Section -->
+            <section id="theoretical" class="mb-12 animate-fade-in animate-delay-4">
+                <h2
+                    class="text-3xl font-bold text-green-800 mb-6 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                    Theoretical Knowledge</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Core GIS Concepts Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-teal-500">🌍</span>Core GIS Concepts</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="font-bold text-gray-600">Cartography & Map Projections:</span> Map
+                                projections, coordinate systems, map design, symbology.</li>
+                            <li><span class="font-bold text-gray-600">Spatial Analysis & Geoprocessing:</span> Spatial
+                                relationships, buffering, overlay, network analysis, surface analysis, hot spot
+                                analysis.</li>
+                            <li><span class="font-bold text-gray-600">Remote Sensing Fundamentals:</span>
+                                Electromagnetic spectrum, image interpretation, classification, enhancement.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Data & Geographic Foundations Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 transition-all duration-300 group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                        tabindex="0">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4 flex items-center"><span
+                                class="mr-3 text-pink-500">📈</span>Data & Geographic Foundations</h3>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li><span class="font-bold text-gray-600">Database Management:</span> Relational database
+                                principles, data models (vector/raster), data integrity, metadata.</li>
+                            <li><span class="font-bold text-gray-600">Geographic Concepts:</span> Spatial patterns,
+                                scale, resolution, geographic phenomena.</li>
+                            <li><span class="font-bold text-gray-600">Statistics & Mathematics:</span> Basic statistics,
+                                regression, spatial statistics.</li>
+                            <li><span class="font-bold text-gray-600">Data Collection & Surveying:</span> GPS
+                                principles, field mapping techniques, survey data understanding.</li>
+                            <li><span class="font-bold text-gray-600">GIS Applications & Industries:</span> Diverse
+                                applications across various sectors (urban planning, environment, etc.).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Skills Section -->
+            <section id="skills" class="mb-10 animate-fade-in animate-delay-5">
+                <h2
+                    class="text-3xl font-bold text-green-800 mb-6 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                    Key Skills</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="lightbulb">💡</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Problem-Solving</h3>
+                        <p class="text-gray-700">Identifying spatial challenges and designing effective GIS solutions.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="brain">🧠</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Analytical Thinking</h3>
+                        <p class="text-gray-700">Critically evaluating data, recognizing patterns, and deriving
+                            insights.</p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="speech bubble">💬</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Communication</h3>
+                        <p class="text-gray-700">Presenting complex spatial information clearly to diverse audiences.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="clipboard">📋</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Project Management</h3>
+                        <p class="text-gray-700">Managing GIS project timelines, resources, and stakeholders
+                            effectively.</p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="magnifying glass">🔍</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Data Storytelling</h3>
+                        <p class="text-gray-700">Crafting compelling narratives from geospatial data.</p>
+                    </div>
+                    <div
+                        class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 text-center flex flex-col items-center justify-center transform hover:scale-103 hover:shadow-xl transition-all duration-300">
+                        <span class="text-5xl mb-3" role="img" aria-label="book">📚</span>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Continuous Learning</h3>
+                        <p class="text-gray-700">Staying updated with evolving GIS technologies and methodologies.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.section-reveal');
+
+            const observerOptions = {
+                root: null, /* viewport */
+                rootMargin: '0px',
+                threshold: 0.1 /* 10% of section visible */
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                        // Apply a staggered delay to children if desired (e.g., service cards)
+                        const cards = entry.target.querySelectorAll('.group');
+                        cards.forEach((card, index) => {
+                            card.style.animationDelay = `${index * 0.1}s`; // Staggered delay for each card
+                            card.classList.add('animate-fadeIn');
+                        });
+                        observer.unobserve(entry.target); // Stop observing once animated
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

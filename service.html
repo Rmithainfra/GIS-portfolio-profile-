@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoSpatial Services - Empowering Insights</title>
+    <!-- Tailwind CSS CDN for quick styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Apply Inter font to the entire body */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            /* Smooth scrolling for anchor links */
+            overflow-x: hidden;
+            /* Prevent horizontal scrolling due to animations */
+        }
+
+        /* Custom keyframe animations for entrance effects */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes headerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Classes to apply animations */
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+            /* Start invisible */
+        }
+
+        .animate-headerFadeIn {
+            animation: headerFadeIn 1s ease-out forwards;
+            opacity: 0;
+            /* Start invisible */
+        }
+
+        .delay-100 {
+            animation-delay: 0.1s;
+        }
+
+        .delay-200 {
+            animation-delay: 0.2s;
+        }
+
+        .delay-300 {
+            animation-delay: 0.3s;
+        }
+
+        .delay-400 {
+            animation-delay: 0.4s;
+        }
+
+        .delay-500 {
+            animation-delay: 0.5s;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-neutral-50 text-gray-800 antialiased">
+
+    <header class="bg-white shadow-md py-4 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex flex-col sm:flex-row justify-between items-center">
+            <nav class="flex flex-wrap justify-center space-x-4 sm:space-x-6">
+                <h1 class="text-2xl font-bold text-green-800 mb-4 sm:mb-0">GIS Professional Service</h1>
+                <a href="#remote-sensing-service"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Remote
+                    Sensing</a>
+                <a href="#lidar-service"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">LiDAR
+                    Mapping</a>
+                <a href="#road-network-analysis"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Road
+                    Network Analysis</a>
+                <a href="#environmental-impact-assessment"
+                    class="nav-link group text-green-600 hover:text-white font-semibold transition duration-300 ease-in-out px-4 py-2 rounded-lg bg-gray-100 hover:bg-green-800 transform hover:scale-105 active:scale-95 shadow-md group-hover:shadow-lg">Environmental
+                    Impact Assessment</a>
+                <a href="index.html"
+                    class="bg-green-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-green-800 transition-colors">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto px-4 py-12 max-w-7xl">
+
+        <!-- Remote Sensing Service Section -->
+        <section id="about" class="mb-12 p-6 rounded-lg shadow-inner animate-fade-in animate-delay-1">
+            <h2 class="text-3xl font-bold text-green-800 mb-5 border-b-4 border-gray-400 pb-2 custom-heading-border">
+                About Skills</h2>
+            <p class="text-gray-700 leading-relaxed text-lg">
+                GIS (Geographic Information System) professional services encompass a wide range of specialized
+                solutions that leverage geographic data and technology to help organizations make informed decisions,
+                improve efficiency, and solve complex spatial problems. These services are provided by GIS consultants,
+                specialists, and firms, and cater to various industries.
+            </p>
+        </section>
+        <section id="remote-sensing-service"
+            class="bg-white p-6 md:p-10 mb-12 rounded-2xl shadow-2xl border-t-8 border-gray-600 transform translate-x-0 opacity-0 transition-transform transition-opacity duration-1000 ease-out-quad section-reveal">
+            <h2
+                class="text-4xl md:text-5xl font-extrabold text-green-800 mb-8 border-b-4 pb-4 border-gray-300 text-center">
+                Remote Sensing Service
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">Our remote sensing
+                services utilize advanced imagery and analytical techniques to provide critical data for various
+                applications, empowering informed decision-making across diverse sectors.</p>
+
+            <!-- Service Items Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- LULC Mapping -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300 focus:scale-105"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-500">🌍</span> Land Use/Land Cover (LULC) Mapping
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This is one of the most fundamental applications. Remote
+                        sensing imagery, combined with classification algorithms in ArcGIS, allows for the creation of
+                        detailed maps showing different land categories like urban areas, agricultural fields, forests,
+                        water bodies, wetlands, etc. This is crucial for urban planning, environmental monitoring, and
+                        resource management.</p>
+                </div>
+
+                <!-- Vegetation Mapping and Monitoring -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-green-500">🌳</span> Vegetation Mapping and Monitoring (Forest Cover,
+                        Crop Health)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Remote sensing data (especially multispectral imagery) is
+                        excellent for assessing vegetation. In ArcGIS, you can use indices like NDVI (Normalized
+                        Difference Vegetation Index) to map vegetation density, monitor forest health, track
+                        deforestation, identify crop types, and assess crop yield.</p>
+                </div>
+
+                <!-- Impervious Surface Mapping -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-gray-600">🏗️</span> Impervious Surface Mapping
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">With increasing urbanization, mapping impervious surfaces
+                        (roads, buildings, paved areas) is vital for stormwater management, urban heat island studies,
+                        and understanding urban growth patterns. High-resolution remote sensing imagery and image
+                        classification techniques in ArcGIS are very effective for this.</p>
+                </div>
+
+                <!-- Disaster Assessment and Damage Mapping -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-red-500">🚨</span> Disaster Assessment and Damage Mapping (Flood Extent,
+                        Fire Scar Mapping)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">After natural disasters, remote sensing imagery provides a
+                        rapid and safe way to assess the extent of damage. ArcGIS can be used to delineate flooded
+                        areas, map burn scars from wildfires, identify damaged infrastructure, and support post-disaster
+                        recovery efforts.</p>
+                </div>
+
+                <!-- Change Detection Analysis -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-yellow-500">🔍</span> Change Detection Analysis
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">By comparing remote sensing images of the same area taken
+                        at different times, ArcGIS can be used to identify and map changes over time. This is invaluable
+                        for monitoring urban sprawl, deforestation, coastal erosion, glacier retreat, and other
+                        environmental changes.</p>
+                </div>
+
+                <!-- Topographic Mapping and Digital Elevation Model (DEM) Generation -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-brown-500">⛰️</span> Topographic Mapping and Digital Elevation Model
+                        (DEM) Generation
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">While not solely reliant on optical imagery, stereo pairs
+                        from aerial or satellite imagery can be used to generate DEMs, which are then used in ArcGIS to
+                        derive elevation contours, slope maps, aspect maps, and perform watershed analysis. SAR
+                        (Synthetic Aperture Radar) imagery is also highly effective for this.</p>
+                </div>
+
+                <!-- Water Body Delineation and Monitoring -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-400">🌊</span> Water Body Delineation and Monitoring
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Remote sensing is excellent for mapping and monitoring
+                        water bodies. Using spectral properties (water absorption in near-infrared bands), ArcGIS can
+                        delineate lakes, rivers, reservoirs, and coastal areas. This is crucial for water resource
+                        management, drought monitoring, and flood forecasting.</p>
+                </div>
+
+                <!-- Infrastructure Mapping and Feature Extraction -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500">🏙️</span> Infrastructure Mapping and Feature Extraction
+                        (Roads, Buildings)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">High-resolution remote sensing imagery, coupled with image
+                        processing and feature extraction tools in ArcGIS, can be used to automatically or
+                        semi-automatically map infrastructure such as roads, buildings, power lines, and other
+                        facilities, which is essential for urban planning, navigation, and asset management.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LiDAR Service Section -->
+        <section id="lidar-service"
+            class="bg-white p-6 md:p-10 mb-12 rounded-2xl shadow-2xl border-t-8 border-gray-600 transform translate-x-0 opacity-0 transition-transform transition-opacity duration-1000 ease-out-quad section-reveal">
+            <h2
+                class="text-4xl md:text-5xl font-extrabold text-green-800 mb-8 border-b-4 pb-4 border-gray-300 text-center">
+                LiDAR Service
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">Our LiDAR services
+                provide highly accurate 3D spatial data, offering unparalleled detail for a multitude of applications,
+                from terrain modeling to vegetation analysis.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- High-Resolution Terrain Modeling (DEM/DTM Generation) -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-brown-500">🏔️</span> High-Resolution Terrain Modeling (DEM/DTM
+                        Generation)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">LiDAR is unparalleled for creating highly accurate Digital
+                        Elevation Models (DEMs) and Digital Terrain Models (DTMs). DEMs represent the bare earth
+                        surface, while DTMs also include features like buildings and vegetation. This is crucial for
+                        applications like:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Floodplain mapping:</strong> Accurately identifying areas
+                            prone to flooding.</li>
+                        <li><strong class="text-gray-700">Hydrological analysis:</strong> Modeling water flow and
+                            drainage patterns.</li>
+                        <li><strong class="text-gray-700">Landform characterization:</strong> Analyzing terrain features
+                            and geomorphology.</li>
+                    </ul>
+                </div>
+
+                <!-- Digital Surface Model (DSM) Creation -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-500">🏙️</span> Digital Surface Model (DSM) Creation
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">DSMs represent the top surface of all features, including
+                        buildings, trees, and other structures. By combining first return LiDAR data (which captures the
+                        top of objects) and bare-earth data, a DSM can be generated. This is vital for:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Urban planning:</strong> Understanding building heights and
+                            urban canopy.</li>
+                        <li><strong class="text-gray-700">Line-of-sight analysis:</strong> Determining visibility
+                            between points.</li>
+                        <li><strong class="text-gray-700">Telecommunications planning:</strong> Assessing signal
+                            propagation and obstruction.</li>
+                    </ul>
+                </div>
+
+                <!-- Building Footprint and 3D Building Extraction -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-red-500">🏢</span> Building Footprint and 3D Building Extraction
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">LiDAR's dense point clouds allow for precise extraction of
+                        building footprints and the creation of detailed 3D building models. This is invaluable for:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">City modeling:</strong> Creating realistic 3D representations
+                            of urban areas.</li>
+                        <li><strong class="text-gray-700">Asset management:</strong> Inventorying infrastructure and
+                            building stock.</li>
+                        <li><strong class="text-gray-700">Disaster preparedness and response:</strong> Assessing
+                            building damage and vulnerability.</li>
+                    </ul>
+                </div>
+
+                <!-- Vegetation Analysis and Forestry Management -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-lime-600">🌲</span> Vegetation Analysis and Forestry Management
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">LiDAR can penetrate dense tree canopies, providing
+                        information about forest structure that traditional imagery cannot. This enables:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Tree height estimation:</strong> Measuring individual tree
+                            heights.</li>
+                        <li><strong class="text-gray-700">Canopy density and cover mapping:</strong> Assessing forest
+                            health and composition.</li>
+                        <li><strong class="text-gray-700">Biomass estimation:</strong> Quantifying the amount of
+                            vegetation in an area.</li>
+                        <li><strong class="text-gray-700">Forest fire management:</strong> Modeling fuel loads and fire
+                            behavior.</li>
+                    </ul>
+                </div>
+
+                <!-- Contour Generation -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-gray-500">📏</span> Contour Generation
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Highly accurate contour lines can be derived from
+                        LiDAR-generated DEMs and DTMs. These contours are essential for:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Topographic mapping:</strong> Creating detailed maps of
+                            elevation changes.</li>
+                        <li><strong class="text-gray-700">Engineering design:</strong> Planning infrastructure projects
+                            like roads and pipelines.</li>
+                        <li><strong class="text-gray-700">Site analysis:</strong> Understanding the slope and aspect of
+                            a given area.</li>
+                    </ul>
+                </div>
+
+                <!-- Volumetric Calculations -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-orange-500">⚖️</span> Volumetric Calculations
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">The precise elevation data from LiDAR allows for accurate
+                        calculation of volumes, which is useful in various industries:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Mining and quarrying:</strong> Estimating material extraction
+                            and stockpile volumes.</li>
+                        <li><strong class="text-gray-700">Construction:</strong> Calculating cut and fill volumes for
+                            earthwork projects.</li>
+                        <li><strong class="text-gray-700">Landfill management:</strong> Monitoring changes in waste
+                            volume.</li>
+                    </ul>
+                </div>
+
+                <!-- Change Detection and Monitoring -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-yellow-500">⏱️</span> Change Detection and Monitoring
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">By acquiring LiDAR data at different time periods, changes
+                        in the landscape can be detected and quantified. This includes:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Monitoring coastal erosion:</strong> Tracking shoreline
+                            changes over time.</li>
+                        <li><strong class="text-gray-700">Assessing landslide deformation:</strong> Identifying areas of
+                            ground movement.</li>
+                        <li><strong class="text-gray-700">Urban growth monitoring:</strong> Tracking changes in building
+                            and infrastructure development.</li>
+                    </ul>
+                </div>
+
+                <!-- Slope and Aspect Mapping -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-teal-500">📈</span> Slope and Aspect Mapping
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Derived from DEMs, slope and aspect maps provide crucial
+                        information about the steepness and orientation of the terrain. These are used for:</p>
+                    <ul class="list-disc list-inside text-gray-700 mt-3 space-y-2">
+                        <li><strong class="text-gray-700">Site suitability analysis:</strong> Identifying optimal
+                            locations for development or agriculture.</li>
+                        <li><strong class="text-gray-700">Environmental modeling:</strong> Understanding surface runoff
+                            and solar radiation.</li>
+                        <li><strong class="text-gray-700">Hazard assessment:</strong> Identifying areas prone to erosion
+                            or landslides.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Road Network Analysis Section -->
+        <section id="road-network-analysis"
+            class="bg-white p-6 md:p-10 mb-12 rounded-2xl shadow-2xl border-t-8 border-gray-600 transform translate-x-0 opacity-0 transition-transform transition-opacity duration-1000 ease-out-quad section-reveal">
+            <h2
+                class="text-4xl md:text-5xl font-extrabold text-green-800 mb-8 border-b-4 pb-4 border-gray-300 text-center">
+                Road Network Analysis
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">Our road network
+                analysis services provide sophisticated solutions for optimizing routes, understanding accessibility,
+                and managing logistics efficiently.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Route Finding -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-500">🛣️</span> Route Finding (Shortest/Quickest Path)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This is perhaps the most common application. It involves
+                        finding the optimal path between two or more locations based on a specific impedance (shortest
+                        distance, quickest travel time, or most scenic route). This is crucial for navigation systems,
+                        delivery services, emergency response, and personal travel planning.</p>
+                </div>
+
+                <!-- Closest Facility Analysis -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-red-500">📍</span> Closest Facility Analysis
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This helps identify the nearest facility (fire station,
+                        hospital, police station, or store) to a given incident or location. You can specify how many
+                        facilities to find, the direction of travel (to or from), and even set a search limit based on
+                        time or distance. This is vital for emergency services dispatch, customer service, and resource
+                        allocation.</p>
+                </div>
+
+                <!-- Service Area Analysis (Drive-Time Polygons) -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-green-500">🗺️</span> Service Area Analysis (Drive-Time Polygons)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This determines the reachable area from one or more
+                        locations within a specified travel time or distance. For example, you can calculate all streets
+                        reachable within a 5-minute drive from a hospital or a 3-mile walk from a park. This is useful
+                        for market analysis, site selection, disaster planning, and understanding accessibility.</p>
+                </div>
+
+                <!-- Origin-Destination (OD) Cost Matrix -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-yellow-500">📊</span> Origin-Destination (OD) Cost Matrix
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This generates a table showing the network impedance
+                        (travel time or distance) from multiple origins to multiple destinations. It's often used for
+                        large-scale analyses where you need to understand the travel cost between many pairs of points,
+                        such as predicting travel behavior or as input for other spatial analyses.</p>
+                </div>
+
+                <!-- Vehicle Routing Problem (VRP) -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-orange-500">🚚</span> Vehicle Routing Problem (VRP)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This complex analysis aims to optimize routes for a fleet
+                        of vehicles to service a set of orders. It can consider various constraints, such as vehicle
+                        capacity, time windows for deliveries, driver breaks, and specialties. VRP is essential for
+                        logistics, supply chain management, waste collection, and field service operations to minimize
+                        costs and improve efficiency.</p>
+                </div>
+
+                <!-- Location-Allocation Analysis -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-teal-500">🎯</span> Location-Allocation Analysis
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">This helps choose the best locations for new facilities or
+                        services from a set of candidates to optimize an objective. This could involve minimizing
+                        overall travel distance between demand points and facilities, maximizing the number of demand
+                        points covered within a certain distance, or maximizing market share. It's widely used in
+                        business for retail site selection, public service planning (ambulance or school placement), and
+                        resource distribution.</p>
+                </div>
+
+                <!-- Time-Dependent Analysis (Traffic) -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-red-600">🚦</span> Time-Dependent Analysis (Traffic)
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Network analysis can incorporate live or historical traffic
+                        data to provide more realistic routing and travel time estimates. This is critical for
+                        applications where traffic conditions significantly impact travel times, allowing for more
+                        accurate planning and real-time adjustments.</p>
+                </div>
+
+                <!-- Mapping Accessibility and Connectivity -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500">🔗</span> Mapping Accessibility and Connectivity
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Beyond specific problem-solving, network analysis allows
+                        for the general mapping and understanding of accessibility and connectivity within a network.
+                        This includes identifying isolated areas, bottlenecks, and areas with poor or excellent access
+                        to services, which is valuable for urban planning, infrastructure development, and policy
+                        making.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Environmental Impact Assessment Section -->
+        <section id="environmental-impact-assessment"
+            class="bg-white p-6 md:p-10 mb-12 rounded-2xl shadow-2xl border-t-8 border-gray-600 transform translate-x-0 opacity-0 transition-transform transition-opacity duration-1000 ease-out-quad section-reveal">
+            <h2
+                class="text-4xl md:text-5xl font-extrabold text-green-800 mb-8 border-b-4 pb-4 border-gray-300 text-center">
+                Environmental Impact Assessment
+            </h2>
+            <p class="text-xl text-gray-700 leading-relaxed mb-10 text-center max-w-3xl mx-auto">Our Environmental
+                Impact Assessment (EIA) services leverage geospatial data to comprehensively analyze potential
+                environmental consequences of projects, ensuring sustainable development.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Topography/Elevation Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-brown-500">🌄</span> Topography/Elevation Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Shows the relief of the land, including contours, slopes,
+                        and aspect. This is crucial for understanding drainage patterns, potential erosion, and visual
+                        impacts.</p>
+                </div>
+
+                <!-- Land Use/Land Cover (LULC) Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-green-500">🌍</span> Land Use/Land Cover (LULC) Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Classifies the different types of land use (residential,
+                        industrial, agricultural) and land cover (forest, water bodies, bare ground) in the project area
+                        and its surroundings. This is fundamental for assessing impacts on ecosystems, agriculture, and
+                        urban areas.</p>
+                </div>
+
+                <!-- Hydrology/Drainage Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-400">💧</span> Hydrology/Drainage Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Illustrates rivers, lakes, wetlands, watersheds, and
+                        groundwater features. Essential for assessing impacts on water quality, quantity, and aquatic
+                        ecosystems.</p>
+                </div>
+
+                <!-- Soil Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-yellow-700">🌱</span> Soil Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Details soil types, their properties (permeability,
+                        fertility), and erosion potential. Important for understanding impacts on agriculture,
+                        construction, and potential contamination.</p>
+                </div>
+
+                <!-- Geology Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-gray-700">🪨</span> Geology Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Shows rock formations, geological structures, and potential
+                        geological hazards (fault lines, unstable slopes). Critical for assessing ground stability,
+                        seismic risks, and resource extraction impacts.</p>
+                </div>
+
+                <!-- Vegetation/Biodiversity Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-lime-600">🌿</span> Vegetation/Biodiversity Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Identifies different vegetation types, habitats, and areas
+                        of ecological sensitivity (protected areas, endangered species habitats, wetlands). Vital for
+                        assessing impacts on flora and fauna.</p>
+                </div>
+
+                <!-- Socio-Economic/Demographic Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-indigo-500">👥</span> Socio-Economic/Demographic Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Depicts population distribution, settlements,
+                        infrastructure (roads, railways, utilities), cultural heritage sites, and community facilities.
+                        Helps assess impacts on human populations, cultural resources, and livelihoods.</p>
+                </div>
+
+                <!-- Air Quality Zones/Sensitive Receptors Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-gray-500">🌬️</span> Air Quality Zones/Sensitive Receptors Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Shows existing air quality monitoring stations, sensitive
+                        receptors (schools, hospitals, residential areas), and areas prone to air pollution. Necessary
+                        for evaluating air quality impacts.</p>
+                </div>
+
+                <!-- Noise Level Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-pink-500">🔇</span> Noise Level Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Illustrates existing noise levels from various sources and
+                        identifies noise-sensitive areas. Important for assessing noise pollution impacts.</p>
+                </div>
+
+                <!-- Climatic Data Maps -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-blue-500">☁️</span> Climatic Data Maps
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">While not always a single "map," this can involve
+                        visualizing data like precipitation, temperature, wind patterns, and extreme weather events.
+                        Relevant for climate change impact assessments and disaster risk management.</p>
+                </div>
+
+                <!-- Cadastral/Ownership Map -->
+                <div class="group p-6 bg-gray-50 rounded-xl shadow-md border-2 border-gray-200 transform transition duration-300 hover:scale-102 hover:shadow-lg group hover:scale-105 hover:ring-1 hover:ring-green-500 focus-within:scale-105 focus-within:ring-4 focus-within:ring-green-300"
+                    tabindex="0">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-3 text-purple-500">📜</span> Cadastral/Ownership Map
+                    </h3>
+                    <p class="text-gray-700 leading-relaxed">Shows land parcels and ownership information. Important for
+                        land acquisition, compensation, and stakeholder engagement.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript for scroll-reveal animations -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const sections = document.querySelectorAll('.section-reveal');
+
+            const observerOptions = {
+                root: null, /* viewport */
+                rootMargin: '0px',
+                threshold: 0.1 /* 10% of section visible */
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate-fadeIn');
+                        // Apply a staggered delay to children if desired (e.g., service cards)
+                        const cards = entry.target.querySelectorAll('.group');
+                        cards.forEach((card, index) => {
+                            card.style.animationDelay = `${index * 0.1}s`; // Staggered delay for each card
+                            card.classList.add('animate-fadeIn');
+                        });
+                        observer.unobserve(entry.target); // Stop observing once animated
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+
+</html>

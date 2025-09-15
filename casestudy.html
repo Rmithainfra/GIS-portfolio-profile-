@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Agile GIS Workflow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            /* slate-200 */
+        }
+
+        .tab.active {
+            border-color: #3b82f6;
+            /* blue-500 */
+            background-color: #eff6ff;
+            /* blue-50 */
+            color: #1e3a8a;
+            /* blue-800 */
+            font-weight: 600;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out;
+        }
+
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 320px;
+            max-height: 320px;
+            width: 100%;
+            max-width: 320px;
+        }
+    </style>
+</head>
+
+<body class="text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-900">
+                <span class="text-green-800">GIS Workflow Casestudy</span>
+            </h1>
+            <a href="index.html"
+                class="bg-green-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-green-800 transition-colors">Home</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="workflow" class="py-16 md:py-5">
+            <div class="container mx-auto px-6">
+
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-green-700">The Project Lifecycle at a Glance</h3>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Our workflow is structured in four distinct phases,
+                        from initial discovery to final delivery and support. The chart below shows a typical allocation
+                        of project effort.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center mb-16">
+                    <div class="lg:col-span-3">
+                        <h4 class="font-bold text-xl text-green-700 mb-4 text-center">Visual Workflow</h4>
+                        <div
+                            class="flex flex-col md:flex-row items-center justify-center gap-0 md:gap-4 bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex-1 text-center bg-blue-50 p-4 rounded-lg border border-blue-200">
+                                <span class="block text-sm font-semibold text-blue-500">PHASE 1</span>
+                                <span class="font-bold text-blue-800">Discovery</span>
+                            </div>
+                            <div class="text-blue-300 my-2 md:my-0 text-2xl font-light transform md:-rotate-90">➔</div>
+                            <div class="flex-1 text-center bg-green-50 p-4 rounded-lg border border-green-200">
+                                <span class="block text-sm font-semibold text-green-500">PHASE 2</span>
+                                <span class="font-bold text-green-800">Development</span>
+                            </div>
+                            <div class="text-green-300 my-2 md:my-0 text-2xl font-light transform md:-rotate-90">➔</div>
+                            <div class="flex-1 text-center bg-amber-50 p-4 rounded-lg border border-amber-200">
+                                <span class="block text-sm font-semibold text-amber-500">PHASE 3</span>
+                                <span class="font-bold text-amber-800">Review</span>
+                            </div>
+                            <div class="text-amber-300 my-2 md:my-0 text-2xl font-light transform md:-rotate-90">➔</div>
+                            <div class="flex-1 text-center bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <span class="block text-sm font-semibold text-slate-500">PHASE 4</span>
+                                <span class="font-bold text-slate-800">Closure</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h4 class="font-bold text-xl text-green-700 mb-4 text-center">Effort Distribution</h4>
+                        <div class="chart-container bg-white p-4 rounded-xl shadow-md">
+                            <canvas id="workflowChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interactive-section" class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+                    <div id="tabs" class="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-8">
+                        <!-- Tabs will be generated by JS -->
+                    </div>
+                    <div id="tab-content">
+                        <!-- Content panels will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const workflowData = {
+            phases: [
+                {
+                    name: "Discovery & Initiation",
+                    steps: [
+                        {
+                            title: "Initial Consultation & Needs Assessment",
+                            objective: "Understand the client's core problem, business objectives, and desired outcomes.",
+                            activities: ["Kick-off meeting with stakeholders.", "Gather high-level requirements and pain points.", "Identify key decision-makers and end-users.", "Discuss existing data sources and infrastructure."],
+                            output: "High-level project brief, preliminary scope, and initial understanding of client's vision."
+                        },
+                        {
+                            title: "Scope Definition & Backlog Creation",
+                            objective: "Translate high-level needs into actionable user stories and define the initial product backlog.",
+                            activities: ["Facilitated workshops with the client to break down requirements into user stories.", "Prioritize user stories based on business value and dependencies.", "Define acceptance criteria for each user story.", "Identify core features for the Minimum Viable Product (MVP)."],
+                            output: "Prioritized Product Backlog, initial project roadmap."
+                        }
+                    ]
+                },
+                {
+                    name: "Iterative Development",
+                    steps: [
+                        {
+                            title: "Sprint Planning",
+                            objective: "Select user stories from the product backlog for the upcoming sprint and plan how to complete them.",
+                            activities: ["Team reviews prioritized product backlog.", "Estimates effort for selected user stories.", "Creates a Sprint Backlog (detailed tasks for the sprint).", "Defines the Sprint Goal."],
+                            output: "Sprint Backlog, Sprint Goal."
+                        },
+                        {
+                            title: "Daily Stand-ups (Scrum)",
+                            objective: "Synchronize activities and identify impediments.",
+                            activities: ["Brief daily meetings (15 mins) where each team member answers: What did I do yesterday? What will I do today? Are there any impediments?"],
+                            output: "Aligned team, identified blockers."
+                        },
+                        {
+                            title: "Development & Data Processing",
+                            objective: "Implement the GIS solution features and process necessary spatial data.",
+                            activities: ["Data Acquisition: Sourcing relevant spatial and non-spatial data.", "Data Cleaning & Pre-processing: Validating, transforming, and preparing data for analysis.", "Spatial Analysis & Modeling: Applying GIS tools, algorithms, and custom scripts.", "Application Development: Building interactive maps, dashboards, or custom applications.", "Visualization: Designing clear and effective maps and visual outputs."],
+                            output: "Working increment of the GIS solution, processed data."
+                        },
+                        {
+                            title: "Testing & Quality Assurance",
+                            objective: "Ensure the developed features meet acceptance criteria and are free of defects.",
+                            activities: ["Unit testing, integration testing, and system testing.", "Data quality checks (accuracy, completeness, consistency).", "Performance testing for web applications.", "Validation against user stories and requirements."],
+                            output: "Tested and validated features, bug reports (if any)."
+                        }
+                    ]
+                },
+                {
+                    name: "Review & Feedback",
+                    steps: [
+                        {
+                            title: "Sprint Review",
+                            objective: "Demonstrate the completed work to stakeholders and gather feedback.",
+                            activities: ["Team presents the increment achieved during the sprint.", "Client provides feedback and validates the solution.", "Discussion on potential adjustments or new requirements."],
+                            output: "Client feedback, refined understanding of next steps."
+                        },
+                        {
+                            title: "Sprint Retrospective",
+                            objective: "Reflect on the sprint and identify areas for process improvement.",
+                            activities: ["Team discusses: What went well? What could be improved? What will we commit to improving in the next sprint?"],
+                            output: "Actionable improvements for the next sprint."
+                        },
+                        {
+                            title: "Deployment & Release (Iterative)",
+                            objective: "Make the working increment available to users.",
+                            activities: ["Deployment to a staging or production environment.", "User acceptance testing (UAT) by client stakeholders.", "Documentation updates."],
+                            output: "Live or accessible GIS solution increment."
+                        }
+                    ]
+                },
+                {
+                    name: "Closure & Handover",
+                    steps: [
+                        {
+                            title: "Final Review & Acceptance",
+                            objective: "Obtain formal client acceptance of the complete solution.",
+                            activities: ["Comprehensive demonstration of all features.", "Final UAT.", "Sign-off on project completion."],
+                            output: "Project acceptance."
+                        },
+                        {
+                            title: "Documentation & Training",
+                            objective: "Provide clients with the necessary resources to use and maintain the solution.",
+                            activities: ["User manuals, technical documentation, and code comments.", "Training sessions for end-users and administrators."],
+                            output: "Complete project documentation, trained users."
+                        },
+                        {
+                            title: "Post-Deployment Support & Maintenance",
+                            objective: "Ensure the solution continues to perform optimally and address any issues.",
+                            activities: ["Ongoing technical support.", "Bug fixes and minor enhancements.", "Monitoring system performance."],
+                            output: "Continued operational efficiency."
+                        }
+                    ]
+                }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabsContainer = document.getElementById('tabs');
+            const contentContainer = document.getElementById('tab-content');
+
+            workflowData.phases.forEach((phase, index) => {
+                const tabButton = document.createElement('button');
+                tabButton.className = `tab p-4 text-center border-b-4 transition-colors duration-300 ${index === 0 ? 'active' : 'border-transparent hover:bg-slate-100'}`;
+                tabButton.textContent = `Phase ${index + 1}: ${phase.name}`;
+                tabButton.dataset.target = `panel-${index}`;
+                tabsContainer.appendChild(tabButton);
+
+                const contentPanel = document.createElement('div');
+                contentPanel.id = `panel-${index}`;
+                contentPanel.className = `tab-panel ${index !== 0 ? 'hidden' : ''}`;
+                contentPanel.innerHTML = `<div class="space-y-4"></div>`;
+
+                phase.steps.forEach((step, stepIndex) => {
+                    const accordion = document.createElement('div');
+                    accordion.className = 'accordion border border-slate-200 rounded-lg';
+                    accordion.innerHTML = `
+                        <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold text-slate-800 hover:bg-slate-50 transition-colors">
+                            <span>${step.title}</span>
+                            <span class="transform transition-transform duration-300">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </span>
+                        </button>
+                        <div class="accordion-content bg-slate-50 px-5">
+                            <div class="py-4 border-t border-slate-200">
+                                <h5 class="font-semibold text-slate-700 mb-2">Objective</h5>
+                                <p class="text-slate-600 mb-4">${step.objective}</p>
+                                <h5 class="font-semibold text-slate-700 mb-2">Key Activities</h5>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600 mb-4">${step.activities.map(act => `<li>${act}</li>`).join('')}</ul>
+                                <h5 class="font-semibold text-slate-700 mb-2">Primary Output</h5>
+                                <p class="text-slate-600">${step.output}</p>
+                            </div>
+                        </div>
+                    `;
+                    contentPanel.querySelector('.space-y-4').appendChild(accordion);
+                });
+                contentContainer.appendChild(contentPanel);
+            });
+
+            tabsContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('tab')) {
+                    tabsContainer.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    contentContainer.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+                    document.getElementById(e.target.dataset.target).classList.remove('hidden');
+                }
+            });
+
+            contentContainer.addEventListener('click', (e) => {
+                const header = e.target.closest('.accordion-header');
+                if (header) {
+                    const accordion = header.parentElement;
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('span:last-child');
+
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                        icon.classList.add('rotate-180');
+                    }
+                }
+            });
+
+            const ctx = document.getElementById('workflowChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Discovery', 'Development', 'Review', 'Closure'],
+                    datasets: [{
+                        label: 'Project Effort',
+                        data: [15, 50, 20, 15],
+                        backgroundColor: [
+                            '#dbeafe', // blue-200
+                            '#dcfce7', // green-200
+                            '#fef3c7', // amber-200
+                            '#e2e8f0'  // slate-200
+                        ],
+                        borderColor: [
+                            '#60a5fa', // blue-400
+                            '#4ade80', // green-400
+                            '#fcd34d', // amber-400
+                            '#94a3b8'  // slate-400
+                        ],
+                        borderWidth: 2,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += context.parsed + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
